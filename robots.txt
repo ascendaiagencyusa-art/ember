@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ascendaiagencyusa-art.github.io/ember/sitemap.xml
