@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember | Every lead answered in 60 seconds. Every cold lead relit.</title>
+<meta name="description" content="Ember answers every new lead in under 60 seconds, books them on your calendar, and wakes up your old quotes and past customers. Built inside your own Gmail and Google Calendar.">
+<meta property="og:title" content="Ember | Lead-to-booking and reactivation on autopilot">
+<meta property="og:description" content="Answer every lead in 60 seconds. Relight the leads you already paid for.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 4 4-1-4 0-7 1-10z' fill='%23ff6a2b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0c0a;--bg2:#17120f;--card:#1d1713;--line:#2e2520;--ink:#f6efe8;--mute:#b3a59a;--ember:#ff6a2b;--gold:#ffb347;--ok:#5fd39a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.4vw,74px)}
+h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:14px}
+h3{font-size:22px}
+.lede{color:var(--mute);font-size:19px;max-width:620px}
+.eyebrow{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(15,12,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;gap:9px;align-items:center;font-family:Fraunces,serif;font-weight:700;font-size:22px;text-decoration:none}
+.logo svg{width:24px}
+.links{display:flex;gap:26px;align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ember);color:#1a0d05;font-weight:700;padding:14px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px -10px rgba(255,106,43,.7)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.links .btn{padding:10px 16px;color:#1a0d05}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.hero{padding:88px 0 80px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;background:radial-gradient(circle,rgba(255,106,43,.28),transparent 62%);pointer-events:none}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--ember)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 18px}
+.small{color:var(--mute);font-size:14px}
+/* live demo */
+.demo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.demo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}
+.feed{display:flex;flex-direction:column;gap:10px;min-height:300px}
+.ev{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);opacity:0;transform:translateY(8px);transition:all .4s}
+.ev.on{opacity:1;transform:none}
+.ev b{display:block;font-size:14px}.ev span{color:var(--mute);font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--mute)}
+.dot.e{background:var(--ember)}.dot.g{background:var(--ok)}.dot.y{background:var(--gold)}
+.replay{margin-top:12px;background:none;border:1px solid var(--line);color:var(--mute);padding:8px 12px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px}
+/* problem */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card p{color:var(--mute);margin-top:8px}
+.num{font-family:Fraunces,serif;font-size:40px;color:var(--ember);line-height:1}
+/* how */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.step{display:flex;gap:16px}
+.step i{font-style:normal;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,106,43,.14);color:var(--ember);font-weight:700}
+.step p{color:var(--mute)}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.field label output{color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ember)}
+.result{background:linear-gradient(160deg,#2a1a10,#1b1410);border:1px solid #4a2c1a;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:center}
+.big{font-family:Fraunces,serif;font-size:clamp(44px,6vw,64px);color:var(--ember);line-height:1;font-variant-numeric:tabular-nums}
+.result p{color:var(--mute);margin-top:10px}
+.result .row{display:flex;justify-content:space-between;border-top:1px solid #3a2a20;padding-top:10px;margin-top:10px;font-size:15px}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--ember);box-shadow:0 0 0 1px var(--ember),0 30px 70px -30px rgba(255,106,43,.5);position:relative}
+.tag{position:absolute;top:-12px;left:28px;background:var(--ember);color:#1a0d05;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.price{font-family:Fraunces,serif;font-size:42px;margin:14px 0 2px}
+.price small{font-family:Inter;font-size:15px;color:var(--mute);font-weight:500}
+.plan ul{list-style:none;margin:18px 0 24px;flex:1}
+.plan li{padding:7px 0 7px 26px;position:relative;color:#e6dbd1;font-size:15px}
+.plan li:before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,var(--gold),var(--ember))}
+.plan .btn{width:100%}
+.addon{margin-top:18px;background:var(--bg2);border:1px dashed var(--line);border-radius:16px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.promise{margin-top:32px;background:rgba(95,211,154,.07);border:1px solid rgba(95,211,154,.3);border-radius:18px;padding:24px 26px}
+.promise h3{color:var(--ok);font-size:20px;margin-bottom:6px}
+.promise p{color:#cfe9dc}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--ember);font-size:22px}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:760px}
+/* apply */
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+form .full{grid-column:1/-1}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);padding:14px;border-radius:12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ember);border-color:transparent}
+footer{padding:40px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(16px);transition:all .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.hero .grid,.calc,.steps{grid-template-columns:1fr}.three,.plans{grid-template-columns:1fr}.links a:not(.btn){display:none}form{grid-template-columns:1fr}section{padding:72px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal,.ev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32"><path d="M16 3c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 4 4-1-4 0-7 1-10z" fill="#ff6a2b"/></svg>Ember</a>
+  <div class="links"><a href="#how">How it works</a><a href="#calc">Calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn" href="#apply">Get my free audit</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap grid">
+  <div>
+    <div class="eyebrow">Lead-to-booking + reactivation</div>
+    <h1>Every lead answered in <em>60 seconds.</em> Every cold lead relit.</h1>
+    <p class="lede" style="margin-top:20px">Ember replies to every new inquiry within a minute, books it on your calendar, and wakes up the old quotes and past customers already sitting in your inbox. It runs inside your own Gmail and Google Calendar, so there's no new software to learn.</p>
+    <div class="cta"><a class="btn" href="#apply">Get my free Dead-Lead Audit</a><a class="btn ghost" href="#calc">See what you're leaving behind</a></div>
+    <p class="small">For appointment-based businesses: home services, contractors, clinics, med spas, salons, studios.</p>
+  </div>
+  <div class="demo" aria-label="Live demo of Ember answering a lead">
+    <div class="demo-top"><b>Live: a new lead comes in</b><span class="clock" id="clk">0:00</span></div>
+    <div class="feed" id="feed"></div>
+    <button class="replay" id="replay">↻ Replay</button>
+  </div>
+</div></header>
+
+<section class="reveal"><div class="wrap">
+  <div class="eyebrow">The leak</div>
+  <h2>You already paid for these customers.</h2>
+  <p class="lede">Most businesses don't have a lead problem. They have a follow-up problem.</p>
+  <div class="three">
+    <div class="card"><div class="num">Slow</div><h3 style="margin-top:12px">New leads wait</h3><p>A form fill at 7pm gets a call back tomorrow. By then they've booked whoever answered first.</p></div>
+    <div class="card"><div class="num">Once</div><h3 style="margin-top:12px">Quotes get one try</h3><p>A quote goes out, nobody replies, and it's never mentioned again. Many of those people were just busy.</p></div>
+    <div class="card"><div class="num">Never</div><h3 style="margin-top:12px">Past customers drift</h3><p>Your best future customers are people who already bought. Almost nobody asks them to come back.</p></div>
+  </div>
+</div></section>
+
+<section id="how" class="reveal"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>Two engines. Your accounts. Live in 7 days.</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><div><h3>Speed-to-Lead</h3><p>Every web form, quote request or inquiry gets a personal reply from your email in under a minute, with your booking link. You get an alert. If they don't book, two polite follow-ups go out, then it stops.</p></div></div>
+    <div class="step"><i>2</i><div><h3>Reactivation Waves</h3><p>We load your old quotes, past customers and cold leads, then send a short, human 3-email sequence with a reason to come back now. Replies are flagged for you, and opt-outs are honored automatically.</p></div></div>
+    <div class="step"><i>3</i><div><h3>Booked on your calendar</h3><p>Leads pick a time from your Google Calendar booking page. You show up and do what you're good at. We never pretend to be you on a call.</p></div></div>
+    <div class="step"><i>4</i><div><h3>A weekly scoreboard</h3><p>Every Monday you get a one-page report: leads answered, average reply time, replies, bookings and revenue you tell us you closed.</p></div></div>
+  </div>
+</div></section>
+
+<section id="calc" class="reveal"><div class="wrap">
+  <div class="eyebrow">Dead-lead calculator</div>
+  <h2>What's sitting in your inbox right now?</h2>
+  <p class="lede">Move the sliders. The reply rate is on purpose conservative.</p>
+  <div class="calc">
+    <div>
+      <div class="field"><label>Old quotes, leads and past customers <output id="o1"></output></label><input id="s1" type="range" min="100" max="5000" step="50" value="800"></div>
+      <div class="field"><label>Average job value <output id="o2"></output></label><input id="s2" type="range" min="100" max="20000" step="100" value="1500"></div>
+      <div class="field"><label>Reply-to-booking rate <output id="o3"></output></label><input id="s3" type="range" min="1" max="10" step="0.5" value="3"></div>
+      <div class="field"><label>Close rate on bookings <output id="o4"></output></label><input id="s4" type="range" min="10" max="80" step="5" value="35"></div>
+    </div>
+    <div class="result">
+      <div class="small">Estimated revenue from one reactivation wave</div>
+      <div class="big" id="rev">$0</div>
+      <div class="row"><span>Booked appointments</span><b id="appts">0</b></div>
+      <div class="row"><span>Closed jobs</span><b id="jobs">0</b></div>
+      <div class="row"><span>Revival Sprint cost</span><b>$497</b></div>
+      <p>This is an estimate, not a promise. Your real numbers depend on your list, offer and follow-through.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="pricing" class="reveal"><div class="wrap">
+  <div class="eyebrow">Pricing</div>
+  <h2>Start with the money you already have.</h2>
+  <p class="lede">Most clients start with a Revival Sprint, see the bookings, then keep the engine running.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Revival Sprint</h3><div class="price">$497 <small>one-time</small></div><p class="small">30 days. Turn your old list into booked appointments.</p>
+      <ul><li>List cleanup and segmenting (quotes, customers, leads)</li><li>3-email reactivation sequence in your voice</li><li>Sent from your own Gmail, safe daily limits</li><li>Replies flagged to you daily</li><li>Results report on day 30</li></ul>
+      <a class="btn ghost" data-pay="one" data-name="Ember Revival Sprint" data-amt="497" href="#apply">Start the Sprint</a>
+    </div>
+    <div class="plan hot"><span class="tag">Most popular</span>
+      <h3>Lead-to-Booking Engine</h3><div class="price">$997 <small>/mo</small></div><p class="small">Speed-to-Lead plus monthly reactivation, fully managed.</p>
+      <ul><li>Every new lead answered in under 60 seconds</li><li>Booking link + 2 follow-ups, then auto-stop</li><li>Owner alerts for every lead and reply</li><li>A new reactivation wave every month</li><li>Weekly scoreboard report</li><li>Copy tuned every month from real replies</li></ul>
+      <a class="btn" data-pay="sub" data-name="Ember Lead-to-Booking Engine" data-amt="997" href="#apply">Start the Engine</a>
+    </div>
+    <div class="plan">
+      <h3>Full Autopilot</h3><div class="price">$1,997 <small>/mo</small></div><p class="small">For multi-location or high-volume businesses.</p>
+      <ul><li>Everything in the Engine</li><li>Up to 3 locations or brands</li><li>AI phone receptionist for missed calls</li><li>Review requests after every job</li><li>Monthly strategy call</li><li>Priority same-day changes</li></ul>
+      <a class="btn ghost" data-pay="sub" data-name="Ember Full Autopilot" data-amt="1997" href="#apply">Start Autopilot</a>
+    </div>
+  </div>
+  <div class="addon"><div><b>One-time setup</b> <span class="small">$0 for founding clients this month (normally $497). Setup takes about 7 days.</span></div><a class="btn ghost" href="#apply">Claim a founding spot</a></div>
+  <div class="promise">
+    <h3>The 10-Booking Promise</h3>
+    <p>On the Revival Sprint, if your list has at least 500 contacts and we don't produce 10 booked appointments in 30 days, we keep running waves free until we do. The terms are simple: you give us the list and a booking link, approve the copy within 48 hours, and reply to the leads we flag.</p>
+  </div>
+</div></section>
+
+<section id="faq" class="reveal"><div class="wrap">
+  <div class="eyebrow">Questions</div>
+  <h2>The honest answers.</h2>
+  <details><summary>Do I need new software?</summary><p>No. Ember runs inside the Google Workspace or Gmail account you already use, plus a free Google Calendar booking page. You own everything, and if you leave, it all stays with you.</p></details>
+  <details><summary>Will it sound like a robot?</summary><p>No. Every message is short, plain and written in your voice, and you approve the copy before anything goes out. It reads like you sent a quick personal note, because it comes from your actual inbox.</p></details>
+  <details><summary>Is emailing my old customers allowed?</summary><p>You're contacting people who already inquired with you or bought from you, and every sequence includes an easy opt-out that is honored automatically. We send in small daily batches to protect your email reputation.</p></details>
+  <details><summary>Do you take the sales calls?</summary><p>No. We get people onto your calendar and you run the appointment. You know your service better than anyone.</p></details>
+  <details><summary>What about text messages?</summary><p>Email is included. SMS can be added through your own texting provider, and the per-message carrier fees are billed by that provider, not by us.</p></details>
+  <details><summary>Can I cancel?</summary><p>Yes. Monthly plans are month-to-month with no contract. Cancel any time before your next billing date.</p></details>
+</div></section>
+
+<section id="apply" class="reveal"><div class="wrap" style="max-width:820px">
+  <div class="eyebrow">Free Dead-Lead Audit</div>
+  <h2>Find out how many bookings are hiding in your inbox.</h2>
+  <p class="lede">Tell us about your business. Within one business day you'll get a short written audit: how fast you currently answer leads, roughly how many old leads you have, and what a first reactivation wave could book.</p>
+  <form action="https://formsubmit.co/ascendai.agencyusa@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Ember: new Dead-Lead Audit request">
+    <input type="hidden" name="_next" value="https://ascendaiagencyusa-art.github.io/ember/thanks.html">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" style="display:none">
+    <input type="hidden" name="plan" id="planField" value="">
+    <input name="name" placeholder="Your name" required autocomplete="name">
+    <input name="email" type="email" placeholder="Work email" required autocomplete="email">
+    <input name="business" placeholder="Business name" required>
+    <input name="website" placeholder="Website (optional)">
+    <select name="industry" required><option value="">Industry</option><option>Home services / contractor</option><option>Clinic / dental / med spa</option><option>Salon / studio / fitness</option><option>Professional services</option><option>Other</option></select>
+    <select name="list_size" required><option value="">How many old leads + past customers?</option><option>Under 500</option><option>500 – 2,000</option><option>2,000 – 10,000</option><option>10,000+</option></select>
+    <textarea class="full" name="notes" rows="4" placeholder="Where do your leads come from today, and what happens after they reach out?"></textarea>
+    <button class="btn full" type="submit">Send me my free audit</button>
+    <p class="small full">No spam. We'll only use this to prepare your audit.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Ember. Lead-to-booking and reactivation.</span><span>ascendai.agencyusa@gmail.com</span></div></footer>
+
+<script>
+// Live demo
+const events=[
+ [0,'e','New lead: Maria G.','Website form · "Need a quote for kitchen remodel"'],
+ [1600,'y','Ember drafted a reply','Personal note from your inbox + booking link'],
+ [3200,'g','Reply sent in 47 seconds','Owner alert sent to your phone'],
+ [5000,'y','Maria opened the email','Clicked the booking link'],
+ [6800,'g','Booked: Thu 10:30am','Added to your Google Calendar'],
+];
+const feed=document.getElementById('feed'),clk=document.getElementById('clk');let timers=[],tick;
+function play(){timers.forEach(clearTimeout);clearInterval(tick);feed.innerHTML='';let s=0;clk.textContent='0:00';
+ tick=setInterval(()=>{s=Math.min(s+7,47);clk.textContent='0:'+String(s).padStart(2,'0');if(s>=47)clearInterval(tick)},600);
+ events.forEach(([t,c,b,sp])=>timers.push(setTimeout(()=>{const d=document.createElement('div');d.className='ev';d.innerHTML=`<div class="dot ${c}"></div><div><b>${b}</b><span>${sp}</span></div>`;feed.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'))},t)));}
+document.getElementById('replay').onclick=play;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play();o.disconnect()}}).observe(feed);
+// Calculator
+const $=id=>document.getElementById(id),fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){const l=+$('s1').value,v=+$('s2').value,r=+$('s3').value,c=+$('s4').value;
+ $('o1').textContent=l.toLocaleString('en-US');$('o2').textContent=fmt(v);$('o3').textContent=r+'%';$('o4').textContent=c+'%';
+ const appts=Math.round(l*r/100),jobs=Math.round(appts*c/100);$('appts').textContent=appts;$('jobs').textContent=jobs;$('rev').textContent=fmt(jobs*v);}
+['s1','s2','s3','s4'].forEach(i=>$(i).addEventListener('input',calc));calc();
+// PayPal checkout
+const B='ascendai.agencyusa%40gmail.com',R=encodeURIComponent('https://ascendaiagencyusa-art.github.io/ember/thanks.html'),C=encodeURIComponent('https://ascendaiagencyusa-art.github.io/ember/#pricing');
+document.querySelectorAll('[data-pay]').forEach(a=>{const n=a.dataset.name,amt=a.dataset.amt;
+ a.href=a.dataset.pay==='one'
+  ?`https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${B}&item_name=${encodeURIComponent(n)}&amount=${amt}&currency_code=USD&no_shipping=1&return=${R}&cancel_return=${C}`
+  :`https://www.paypal.com/cgi-bin/webscr?cmd=_xclick-subscriptions&business=${B}&item_name=${encodeURIComponent(n)}&a3=${amt}&p3=1&t3=M&src=1&currency_code=USD&no_shipping=1&return=${R}&cancel_return=${C}`;
+ a.target='_blank';a.rel='noopener';});
+// Reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
